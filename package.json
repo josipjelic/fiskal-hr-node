@@ -24,7 +24,7 @@
   "license": "MIT",
   "dependencies": {
     "soap": "^1.0.0",
-    "xmlsec": "^3.0.2",
+    "xml-crypto": "^6.1.2",
     "node-forge": "^1.3.1",
     "decimal.js": "^10.4.3",
     "uuid": "^9.0.0"
@@ -33,6 +33,8 @@
     "@types/node": "^20.0.0",
     "@types/jest": "^29.5.0",
     "@types/uuid": "^9.0.0",
+    "@types/xml-crypto": "^1.4.6",
+    "@types/node-forge": "^1.3.14",
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
     "eslint": "^8.45.0",

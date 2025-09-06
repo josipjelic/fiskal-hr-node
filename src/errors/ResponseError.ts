@@ -26,8 +26,8 @@ export class ResponseErrorDetail {
       : [response.Greske.Greska];
 
     return errors
-      .filter(item => item.SifraGreske !== ResponseErrorEnum.NO_ERROR)
-      .map(item => new ResponseErrorDetail(item.SifraGreske, item.PorukaGreske));
+      .filter((item: any) => item.SifraGreske !== ResponseErrorEnum.NO_ERROR)
+      .map((item: any) => new ResponseErrorDetail(item.SifraGreske, item.PorukaGreske));
   }
 }
 

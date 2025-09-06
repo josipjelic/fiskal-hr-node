@@ -45,7 +45,7 @@ export class FiskalClient {
       return;
     }
 
-    const options = {
+    const options: any = {
       // Configure SSL/TLS with CA certificate
       ca: fs.readFileSync(this.caPemPath),
       rejectUnauthorized: true,

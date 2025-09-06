@@ -29,7 +29,9 @@ export class Signer {
 
     try {
       const keyPem = fs.readFileSync(actualKeyPath, 'utf8');
-      this.privateKey = forge.pki.privateKeyFromPem(keyPem, password);
+      this.privateKey = password 
+        ? forge.pki.decryptRsaPrivateKey(keyPem, password)
+        : forge.pki.privateKeyFromPem(keyPem);
     } catch (error) {
       throw new Error('Cannot load private key');
     }
@@ -46,7 +48,7 @@ export class Signer {
     // Sign with RSA-SHA1
     const md = forge.md.sha1.create();
     md.update(data, 'utf8');
-    const signature = this.privateKey.sign(md);
+    const signature = (this.privateKey as any).sign(md);
     
     // Hash signature with MD5
     const md5Hash = crypto.createHash('md5');
