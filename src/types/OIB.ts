@@ -24,9 +24,9 @@ export class OIB {
 
   /**
    * Calculate checksum for OIB validation
+   * See https://regos.hr/app/uploads/2018/07/KONTROLA-OIB-a.pdf
    */
-  private static calcChecksum(val: string): number {
-    // See https://regos.hr/app/uploads/2018/07/KONTROLA-OIB-a.pdf
+  private static _calcChecksum(val: string): number {
     let csum = 10;
     for (let i = 0; i < 10; i++) {
       csum = (parseInt(val[i]) + csum) % 10;
@@ -40,18 +40,17 @@ export class OIB {
 
   /**
    * Verify that the passed value is a valid OIB number
+   * If not, throws Error with an appropriate message
    */
   static verify(val: string): void {
     if (!/^\d{11}$/.test(val)) {
       throw new Error('OIB must have exactly 11 digits');
     }
 
-    const expectedChecksum = this.calcChecksum(val);
-    const actualChecksum = parseInt(val[10]);
-    
-    if (expectedChecksum !== actualChecksum) {
+    const csum = this._calcChecksum(val);
+    if (csum !== parseInt(val[10])) {
       throw new Error(
-        `Incorrect OIB (control digit ${val[10]}, expected ${expectedChecksum})`
+        `Incorrect OIB (control digit ${val[10]}, expected ${csum})`
       );
     }
   }

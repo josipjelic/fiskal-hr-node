@@ -18,13 +18,13 @@ export class TaxItem {
     const calculated = this.base.mul(this.rate).div(100).toDecimalPlaces(2);
     if (!calculated.equals(this.amount)) {
       throw new Error(
-        `Calculated tax amount ${calculated} differs from provided ${this.amount}`
+        `Calculated tax amount ${calculated.toFixed(2)} differs from provided ${this.amount.toFixed(2)}`
       );
     }
   }
 
   toString(): string {
-    return `${this.rate}%`;
+    return `${this.rate.toFixed(2)}%`;
   }
 
   equals(other: TaxItem): boolean {
@@ -53,7 +53,7 @@ export class NamedTaxItem extends TaxItem {
   }
 
   toString(): string {
-    return `${this.name} (${this.rate}%)`;
+    return `${this.name} (${this.rate.toFixed(2)}%)`;
   }
 
   equals(other: NamedTaxItem): boolean {
